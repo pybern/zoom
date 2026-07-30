@@ -68,8 +68,8 @@ const participants: Participant[] = [
     initials: "YN",
     role: "Host",
     muted: false,
-    cameraOn: true,
-    palette: ["#314c53", "#c0aa8c", "#ead8bd"],
+    cameraOn: false,
+    palette: ["#2d5378", "#3a7ebf", "#85b5df"],
   },
   {
     id: 2,
@@ -77,24 +77,24 @@ const participants: Participant[] = [
     initials: "MC",
     role: "Co-host",
     muted: false,
-    cameraOn: true,
-    palette: ["#4d3f54", "#b88272", "#dfc0a7"],
+    cameraOn: false,
+    palette: ["#4f3e67", "#7b5ea7", "#b9a5d5"],
   },
   {
     id: 3,
     name: "Noah Williams",
     initials: "NW",
     muted: true,
-    cameraOn: true,
-    palette: ["#213b55", "#9b6f54", "#d6ad8d"],
+    cameraOn: false,
+    palette: ["#285d59", "#3f8e8a", "#9bc4c2"],
   },
   {
     id: 4,
     name: "Priya Shah",
     initials: "PS",
     muted: true,
-    cameraOn: true,
-    palette: ["#5a4735", "#ad725e", "#e0b594"],
+    cameraOn: false,
+    palette: ["#723b50", "#b05b78", "#dca3b6"],
   },
   {
     id: 5,
@@ -102,15 +102,15 @@ const participants: Participant[] = [
     initials: "LB",
     muted: true,
     cameraOn: false,
-    palette: ["#26394b", "#47759b", "#89a8c5"],
+    palette: ["#304c6b", "#4e78a8", "#98b3d2"],
   },
   {
     id: 6,
     name: "Sofia Reyes",
     initials: "SR",
     muted: false,
-    cameraOn: true,
-    palette: ["#39473a", "#b87d62", "#e4bda2"],
+    cameraOn: false,
+    palette: ["#68452f", "#a26a43", "#d5ae91"],
   },
   {
     id: 7,
@@ -118,23 +118,23 @@ const participants: Participant[] = [
     initials: "JK",
     muted: true,
     cameraOn: false,
-    palette: ["#4c3543", "#925d7a", "#c795ad"],
+    palette: ["#3f527b", "#5e78b0", "#9eacd1"],
   },
   {
     id: 8,
     name: "Amara Okafor",
     initials: "AO",
     muted: true,
-    cameraOn: true,
-    palette: ["#344843", "#6f4937", "#bd8063"],
+    cameraOn: false,
+    palette: ["#3b5d49", "#5b8b6d", "#a2c1aa"],
   },
   {
     id: 9,
     name: "Ethan Walker",
     initials: "EW",
     muted: true,
-    cameraOn: true,
-    palette: ["#433f38", "#997a64", "#ddbea6"],
+    cameraOn: false,
+    palette: ["#5b4636", "#8b6b4f", "#c6ab94"],
   },
   {
     id: 10,
@@ -142,15 +142,15 @@ const participants: Participant[] = [
     initials: "OM",
     muted: true,
     cameraOn: false,
-    palette: ["#293b51", "#4c6e92", "#8ca6c4"],
+    palette: ["#5b4167", "#8b5f9c", "#c1a2cb"],
   },
   {
     id: 11,
     name: "Lucas Silva",
     initials: "LS",
     muted: true,
-    cameraOn: true,
-    palette: ["#3f414b", "#98705b", "#d3aa8e"],
+    cameraOn: false,
+    palette: ["#345966", "#4d7f92", "#98b6c1"],
   },
   {
     id: 12,
@@ -158,7 +158,7 @@ const participants: Participant[] = [
     initials: "AT",
     muted: true,
     cameraOn: false,
-    palette: ["#43344d", "#745287", "#a888b8"],
+    palette: ["#67464e", "#9a6670", "#c7a2aa"],
   },
 ];
 
@@ -207,26 +207,16 @@ function ParticipantVisual({ participant }: { participant: Participant }) {
   const style = {
     "--scene-a": participant.palette[0],
     "--scene-b": participant.palette[1],
-    "--skin": participant.palette[2],
   } as CSSProperties;
 
-  if (!participant.cameraOn) {
-    return (
-      <div className="camera-off" style={style}>
-        <div className="avatar-fallback">{participant.initials}</div>
-      </div>
-    );
-  }
-
   return (
-    <div className="participant-visual" style={style} aria-hidden="true">
-      <span className="scene-light scene-light-one" />
-      <span className="scene-light scene-light-two" />
-      <div className="person">
-        <span className="person-hair" />
-        <span className="person-head" />
-        <span className="person-neck" />
-        <span className="person-body" />
+    <div
+      className="camera-off"
+      style={style}
+      aria-label={`${participant.name} initials`}
+    >
+      <div className="avatar-fallback">
+        <span>{participant.initials}</span>
       </div>
     </div>
   );
@@ -274,7 +264,7 @@ function ToolButton({
 export function MeetingRoom() {
   const [partyCount, setPartyCount] = useState(6);
   const [muted, setMuted] = useState(false);
-  const [videoOn, setVideoOn] = useState(true);
+  const [videoOn, setVideoOn] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [panel, setPanel] = useState<Panel>(null);
   const [elapsed, setElapsed] = useState(42 * 60 + 18);
