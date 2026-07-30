@@ -397,7 +397,7 @@ export function MeetingRoom() {
   }
 
   return (
-    <main className="meeting-app">
+    <main className={`meeting-app ${sharing ? "is-sharing" : ""}`}>
       <header className="meeting-header">
         <div className="meeting-identity">
           <button
